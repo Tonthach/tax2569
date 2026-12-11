@@ -183,8 +183,32 @@ details.more summary{cursor:pointer;color:var(--royal);font-weight:600;min-heigh
 
 <div class="nav"><button type="button" class="btn s" id="back">ย้อนกลับ</button><button type="button" class="btn p" id="next">ถัดไป</button></div>
 </form>
+<section class="card leadbox" data-step="3" hidden>
+  <h2>ฝากข้อมูลให้ติดต่อกลับ</h2>
+  <p class="lead">อยากให้ที่ปรึกษาช่วยดูแผนภาษีของคุณ ฝากข้อมูลไว้ได้เลย ปรึกษาฟรี ไม่มีค่าใช้จ่าย</p>
+  <form id="lf" class="lf">
+    <label for="ln">ชื่อเล่น / ชื่อ *<input id="ln" required autocomplete="name"></label>
+    <label for="lt">เบอร์โทร หรือ LINE ID *<input id="lt" required></label>
+    <label for="lem">อีเมล *<input id="lem" type="email" required inputmode="email" autocomplete="email" placeholder="name@example.com"></label>
+    <label for="lg">อาชีพ<select id="lg"><option>เจ้าของกิจการ</option><option>ฟรีแลนซ์</option><option>แม่ค้าออนไลน์</option><option>แพทย์ / บุคลากรการแพทย์</option><option>พนักงานบริษัทเอกชน</option><option>ข้าราชการ</option></select></label>
+    <label for="li">สนใจเรื่อง<select id="li"><option selected>วางแผนภาษี</option><option>วางแผนการเงินแบบองค์รวม</option><option>วางแผนการประกันภัย</option><option>วางแผนการลงทุน</option><option>วางแผนการศึกษาบุตร</option><option>วางแผนเกษียณ</option><option>วางแผนมรดก</option><option>ประกันต่างๆ</option><option>กองทุนรวม</option><option>กองทุนรวมลดหย่อนภาษี</option><option>ยังไม่แน่ใจ อยากให้ช่วยดูภาพรวม</option></select></label>
+    <label class="chk" for="lpd"><input type="checkbox" id="lpd" required>ยินยอมให้ Wealth Studio ใช้ข้อมูลนี้เพื่อติดต่อกลับเรื่องการวางแผนการเงิน ตาม พ.ร.บ.คุ้มครองข้อมูลส่วนบุคคล (PDPA)</label>
+    <button type="submit" class="btn g">ส่งข้อมูล ขอนัดปรึกษาฟรี</button>
+    <div id="lok" class="lok" role="status" hidden></div>
+  </form>
+</section>
 </main>
 
+<style>
+.leadbox{margin-top:22px}
+.lf{display:grid;gap:14px}
+.lf label{display:block;font-weight:600;font-size:16px}
+.lf input:not([type=checkbox]),.lf select{display:block;width:100%;margin-top:6px;min-height:48px;border:1px solid var(--line);background:var(--inp);color:var(--ink);border-radius:10px;padding:8px 14px;font-size:17px}
+.lf .chk{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:14px;color:var(--mut)}
+.lf .chk input{width:22px;height:22px;margin-top:3px;flex:none}
+.lf .btn{width:100%}
+.lok{background:var(--soft);border:1px solid var(--royal);border-radius:12px;padding:12px 14px;font-size:15px}
+</style>
 <style>
 .foot{background:var(--navy);color:#AEBBD0;font-size:13px;padding:20px 0 26px;border-top:3px solid var(--gold)}
 .foot b{color:var(--gold2)}.foot p{margin:3px 0}
@@ -278,6 +302,20 @@ $('#back').addEventListener('click',()=>show(step-1));
 $('#copy').addEventListener('click',async()=>{const b=$('#copy');try{await navigator.clipboard.writeText(window._sum);b.textContent='คัดลอกแล้ว ส่งใน LINE ได้เลย'}catch(e){b.textContent='คัดลอกไม่ได้ในหน้านี้'}setTimeout(()=>b.textContent='คัดลอกผลไปส่งให้ที่ปรึกษา',2200)});
 load();show(0);
 }
+</script>
+<script>
+document.getElementById('lf').addEventListener('submit',e=>{e.preventDefault();
+ const g=i=>document.getElementById(i),ok=g('lok'),btn=e.target.querySelector('button[type=submit]');
+ const nm=g('ln').value.trim(),em=g('lem').value.trim();
+ if(!nm||!g('lt').value.trim()||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)||!g('lpd').checked){ok.hidden=false;ok.textContent='กรุณากรอกข้อมูลให้ครบทุกช่อง และกดยินยอม PDPA ก่อนส่ง';return}
+ const b=new URLSearchParams();
+ b.append('entry.1742163470',nm);b.append('entry.1599944557',g('lt').value.trim());b.append('entry.1627136931',em);
+ b.append('entry.509288401',g('lg').value);b.append('entry.454847574',g('li').value);b.append('entry.167263824','ยินยอม');
+ btn.disabled=true;ok.hidden=false;ok.textContent='กำลังส่งข้อมูล...';
+ fetch('https://docs.google.com/forms/d/e/1FAIpQLSfP5fOIYxp-pTibSau8PXyAHabyjSYqLo3PF6WVfELjXlUpSw/formResponse',{method:'POST',mode:'no-cors',body:b})
+ .then(()=>{ok.textContent='ขอบคุณครับ คุณ'+nm+' ทีมงานจะติดต่อกลับโดยเร็ว';e.target.reset()})
+ .catch(()=>{ok.textContent='ส่งไม่สำเร็จ กรุณาลองอีกครั้ง หรือทักไลน์ @wealthstudio ได้เลยครับ'})
+ .finally(()=>{btn.disabled=false});});
 </script>
 </body>
 </html>
