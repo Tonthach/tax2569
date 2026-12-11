@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>เช็กภาษี 2569 กับ Wealth Studio</title>
+<meta name="claude:search" content="แบบฟอร์มให้ลูกค้ากรอกวางแผนภาษีเงินได้บุคคลธรรมดาปี 2569 ด้วยตัวเอง ทีละขั้นตอน 4 ขั้น ได้แก่ เงินได้ ครอบครัว ค่าลดหย่อนที่มี และผลลัพธ์ พร้อมแถบเลื่อนทดลองซื้อประกันหรือกองทุนเพิ่มเพื่อดูภาษีที่ประหยัดได้ ธีม Wealth Studio สีกรมท่าและทอง คล้ายเครื่องคิดภาษีออนไลน์แบบ wizard">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: เพื่อนที่รู้เรื่องเงิน พาลูกค้ากรอกทีละขั้น ไม่ใช้ศัพท์ยาก
+   IDEA: แบบฟอร์มตรวจสุขภาพภาษี — ทีละหน้า จบด้วยใบสรุปผลที่ปรับแผนได้
+   PICTURE: การ์ดกรมท่าแสดงภาษีปี 2569 ตัวใหญ่ และตัวเลขทองเมื่อเลื่อนแผนแล้วภาษีลดลง
+   COLOUR/TYPE: WealthStudio Brand Kit — navy, royal, gold บนพื้นครีม; Prompt + IBM Plex Sans Thai
+   LAYOUT: คอลัมน์เดียวกว้าง 720px แถบขั้นตอนด้านบน ปุ่มถัดไป/ย้อนกลับด้านล่าง */
+:root{color-scheme:light dark;--bg:light-dark(#FAF7F1,#00112E);--card:light-dark(#fff,#001F47);--ink:light-dark(#0B1B33,#F3F6FB);--mut:light-dark(#5B6B85,#AEBBD0);--line:light-dark(#E3E7EE,#17406F);--navy:#001539;--royal:light-dark(#2863AA,#4C86CF);--soft:light-dark(#E6EEF8,#0B2A55);--gold:#D4A55F;--gold2:#F3D7AC;--goldink:light-dark(#8C6424,#E2BD82);--inp:light-dark(#FFFBF3,#0A2A55)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 "IBM Plex Sans Thai","Sarabun",system-ui,sans-serif;overflow-x:clip}
+h1,h2,.num{font-family:Prompt,"IBM Plex Sans Thai",sans-serif}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:760px;margin:0 auto;padding:0 max(4vw,16px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{background:var(--navy);color:#fff;padding:22px 0 30px;border-bottom:3px solid var(--gold)}
+.brand{display:flex;gap:12px;align-items:center}
+.brand svg{width:42px;height:42px;flex:none}
+.brand b{font-family:Prompt;letter-spacing:.04em;display:block;line-height:1.1}.brand b span{color:var(--gold)}
+.brand small{color:var(--gold2);font-size:13px}
+.top h1{font-size:clamp(28px,5vw,42px);line-height:1.12;margin:18px 0 6px;font-weight:600;text-wrap:balance}
+.top p{margin:0;color:#C9D3E3}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:20px}
+.steps button{background:none;border:0;padding:0;text-align:left;color:#8FA0BC;font-size:13px;cursor:pointer;min-height:44px}
+.steps button i{display:block;height:5px;border-radius:3px;background:#1C3B6B;margin-bottom:6px}
+.steps button.on{color:var(--gold2)}.steps button.on i{background:var(--gold)}
+.steps button.done i{background:#2863AA}
+</style>
+<header class="top"><div class="wrap">
+  <div class="brand">
+    <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23" fill="#00214F" stroke="#D4A55F" stroke-width="1.5"/><rect x="12" y="26" width="5" height="10" rx="1" fill="#2863AA"/><rect x="20" y="21" width="5" height="15" rx="1" fill="#2863AA"/><rect x="28" y="16" width="5" height="20" rx="1" fill="#2863AA"/><path d="M10 30 Q22 26 36 12" stroke="#D4A55F" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M31 11 L37 11 L37 17" stroke="#F3D7AC" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <div><b>WEALTH <span>STUDIO</span></b><small>PLAN • INVEST • GROW · โดย ต้น ธชธร</small></div>
+  </div>
+  <h1>เช็กภาษีปี 2569 ของคุณ ใน 3 นาที</h1>
+  <p>ตอบคำถามทีละขั้น แล้วลองวางแผนว่าลดหย่อนเพิ่มเท่าไร ภาษีจะลดลงแค่ไหน</p>
+  <nav class="steps" id="steps" aria-label="ขั้นตอน"></nav>
+</div></header>
+
+<style>
+main{padding:26px 0 30px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(18px,4vw,30px)}
+.card h2{font-size:26px;margin:0 0 4px;font-weight:600;line-height:1.2}
+.lead{color:var(--mut);margin:0 0 18px;font-size:16px}
+.q{padding:14px 0;border-top:1px solid var(--line)}
+.q:first-of-type{border-top:0}
+.q label,.q .lab{display:block;font-weight:600;font-size:16px}
+.q .help{display:block;color:var(--mut);font-size:14px;font-weight:400;margin:2px 0 8px;line-height:1.5}
+.money{position:relative;max-width:320px}
+.money input{width:100%;min-height:48px;border:1px solid var(--line);background:var(--inp);border-radius:8px;padding:8px 52px 8px 14px;font-size:18px;text-align:right;font-variant-numeric:tabular-nums}
+.money::after{content:"บาท";position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--mut);font-size:14px}
+.money.m::after{content:"บาท/เดือน";}
+.money.m input{padding-right:84px}
+.cnt{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--inp)}
+.cnt button{width:48px;height:46px;border:0;background:none;font-size:22px;cursor:pointer;color:var(--royal)}
+.cnt output{min-width:40px;text-align:center;font-family:Prompt;font-size:18px}
+.tog{display:flex;flex-wrap:wrap;gap:8px}
+.tog button{border:1px solid var(--line);background:var(--inp);border-radius:999px;padding:8px 18px;min-height:44px;cursor:pointer;font-size:15px}
+.tog button[aria-pressed=true]{background:var(--royal);border-color:var(--royal);color:#fff}
+details.more{margin-top:6px}
+details.more summary{cursor:pointer;color:var(--royal);font-weight:600;min-height:44px;display:flex;align-items:center}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:22px}
+.btn{border:0;border-radius:999px;min-height:48px;padding:10px 26px;font-weight:600;cursor:pointer;font-size:16px}
+.btn.p{background:var(--navy);color:#fff}.btn.p:hover{background:#00214F}
+.btn.s{background:transparent;border:1px solid var(--line);color:var(--ink)}
+.btn.g{background:var(--gold);color:var(--navy)}
+.btn.l{background:#06C755;color:var(--navy);text-decoration:none;display:inline-flex;align-items:center}
+.sample{font-size:13px;color:var(--mut);margin:0 0 10px}
+[hidden]{display:none!important}
+</style>
+<main class="wrap">
+<form id="f" onsubmit="return false">
+
+<section class="card" data-step="0">
+  <h2>รายได้ของคุณในปี 2569</h2>
+  <p class="lead">กรอกเฉพาะที่มี ช่องที่ไม่มีเว้นว่างได้เลย</p>
+  <div class="q"><label for="sal">เงินเดือน<span class="help">เงินเดือนก่อนหักประกันสังคมและภาษี</span></label><div class="money m"><input id="sal" inputmode="decimal" data-k="sal"></div></div>
+  <div class="q"><label for="bonus">โบนัสและเงินพิเศษทั้งปี</label><div class="money"><input id="bonus" inputmode="decimal" data-k="bonus"></div></div>
+  <details class="more"><summary>มีรายได้อื่นด้วย (ฟรีแลนซ์ ค่าเช่า ธุรกิจ คลินิก)</summary>
+    <div class="q"><label for="free">ค่าจ้างฟรีแลนซ์ ค่าคอมมิชชั่น<span class="help">เงินได้ 40(2) ทั้งปี</span></label><div class="money"><input id="free" inputmode="decimal" data-k="free"></div></div>
+    <div class="q"><span class="lab">รายได้จากวิชาชีพอิสระ<span class="help">เช่น แพทย์ ทันตแพทย์ ทนาย สถาปนิก บัญชี (40(6))</span></span>
+      <div class="tog" data-g="prof"><button type="button" data-v="0.6">แพทย์ / ทันตแพทย์</button><button type="button" data-v="0.3">วิชาชีพอื่น</button></div>
+      <div class="money" style="margin-top:8px"><input id="prof" inputmode="decimal" data-k="prof" aria-label="รายได้วิชาชีพอิสระ"></div></div>
+    <div class="q"><label for="rent">ค่าเช่าบ้าน คอนโด รถ<span class="help">หักค่าใช้จ่ายเหมา 30%</span></label><div class="money"><input id="rent" inputmode="decimal" data-k="rent"></div></div>
+    <div class="q"><label for="biz">รายได้จากธุรกิจ ค้าขาย<span class="help">หักค่าใช้จ่ายเหมา 60% (40(8))</span></label><div class="money"><input id="biz" inputmode="decimal" data-k="biz"></div></div>
+  </details>
+  <div class="q"><label for="wht">ภาษีที่ถูกหัก ณ ที่จ่ายไว้ทั้งปี<span class="help">ดูได้จากสลิปเงินเดือนหรือหนังสือรับรอง 50 ทวิ ไม่ทราบเว้นว่างได้</span></label><div class="money"><input id="wht" inputmode="decimal" data-k="wht"></div></div>
+</section>
+
+<section class="card" data-step="1" hidden>
+  <h2>ครอบครัวของคุณ</h2>
+  <p class="lead">คนที่คุณดูแล ช่วยลดหย่อนภาษีได้</p>
+  <div class="q"><span class="lab">คู่สมรสที่จดทะเบียนและไม่มีรายได้<span class="help">ลดหย่อนได้ 60,000 บาท</span></span>
+    <div class="tog" data-g="spouse"><button type="button" data-v="1">มี</button><button type="button" data-v="0">ไม่มี</button></div></div>
+  <div class="q"><span class="lab">บุตรทั้งหมด<span class="help">อายุไม่เกิน 20 ปี หรือไม่เกิน 25 ปีและยังเรียนอยู่ คนละ 30,000 บาท</span></span>
+    <div class="cnt" data-c="kids"><button type="button" data-d="-1" aria-label="ลดจำนวนบุตร">−</button><output>0</output><button type="button" data-d="1" aria-label="เพิ่มจำนวนบุตร">+</button></div></div>
+  <div class="q"><span class="lab">ในจำนวนนั้น เป็นลูกคนที่ 2 ขึ้นไปที่เกิดตั้งแต่ปี 2561<span class="help">คนละ 60,000 บาท</span></span>
+    <div class="cnt" data-c="kids2"><button type="button" data-d="-1" aria-label="ลด">−</button><output>0</output><button type="button" data-d="1" aria-label="เพิ่ม">+</button></div></div>
+  <div class="q"><span class="lab">พ่อแม่ (ของคุณหรือคู่สมรส) ที่อายุ 60 ปีขึ้นไป และรายได้ไม่เกิน 30,000 บาทต่อปี<span class="help">คนละ 30,000 บาท สูงสุด 4 คน</span></span>
+    <div class="cnt" data-c="par"><button type="button" data-d="-1" aria-label="ลด">−</button><output>0</output><button type="button" data-d="1" aria-label="เพิ่ม">+</button></div></div>
+  <div class="q"><label for="phealth">เบี้ยประกันสุขภาพที่จ่ายให้พ่อแม่<span class="help">รวมทุกคนไม่เกิน 15,000 บาท</span></label><div class="money"><input id="phealth" inputmode="decimal" data-k="phealth"></div></div>
+</section>
+
+<section class="card" data-step="2" hidden>
+  <h2>สิ่งที่คุณมีอยู่แล้วในปีนี้</h2>
+  <p class="lead">กรอกยอดที่จ่ายหรือจะจ่ายภายใน 31 ธ.ค. 2569</p>
+  <div class="q"><span class="lab">จ่ายประกันสังคม (มาตรา 33)<span class="help">ปี 2569 หักได้สูงสุด 10,500 บาท ระบบคำนวณจากเงินเดือนให้</span></span>
+    <div class="tog" data-g="sso"><button type="button" data-v="1">ใช่</button><button type="button" data-v="0">ไม่ใช่</button></div></div>
+  <div class="q"><label for="life">เบี้ยประกันชีวิต / ออมทรัพย์<span class="help">สัญญา 10 ปีขึ้นไป ไม่เกิน 100,000 บาท</span></label><div class="money"><input id="life" inputmode="decimal" data-k="life"></div></div>
+  <div class="q"><label for="health">เบี้ยประกันสุขภาพของคุณ<span class="help">ไม่เกิน 25,000 บาท และรวมประกันชีวิตไม่เกิน 100,000</span></label><div class="money"><input id="health" inputmode="decimal" data-k="health"></div></div>
+  <div class="q"><label for="pension">เบี้ยประกันบำนาญ<span class="help">ไม่เกิน 15% ของรายได้ และไม่เกิน 200,000 บาท</span></label><div class="money"><input id="pension" inputmode="decimal" data-k="pension"></div></div>
+  <div class="q"><label for="pvd">เงินสะสมกองทุนสำรองเลี้ยงชีพ (PVD) / กบข.<span class="help">ส่วนที่คุณจ่าย ไม่เกิน 15% ของเงินเดือน</span></label><div class="money"><input id="pvd" inputmode="decimal" data-k="pvd"></div></div>
+  <div class="q"><label for="rmf">กองทุน RMF</label><div class="money"><input id="rmf" inputmode="decimal" data-k="rmf"></div></div>
+  <div class="q"><label for="esg">กองทุน Thai ESG / Thai ESGX<span class="help">ไม่เกิน 30% ของรายได้ และไม่เกิน 300,000 บาท</span></label><div class="money"><input id="esg" inputmode="decimal" data-k="esg"></div></div>
+  <details class="more"><summary>รายการอื่นๆ (บ้าน โซลาร์ เงินบริจาค)</summary>
+    <div class="q"><label for="home">ดอกเบี้ยเงินกู้ซื้อบ้าน<span class="help">ไม่เกิน 100,000 บาท</span></label><div class="money"><input id="home" inputmode="decimal" data-k="home"></div></div>
+    <div class="q"><label for="solar">ค่าติดตั้งโซลาร์รูฟท็อปที่บ้าน<span class="help">สิทธิ์ใหม่ปี 2569 ไม่เกิน 200,000 บาท</span></label><div class="money"><input id="solar" inputmode="decimal" data-k="solar"></div></div>
+    <div class="q"><label for="don2">บริจาคโรงเรียน โรงพยาบาลรัฐ กีฬา<span class="help">หักได้ 2 เท่า ผ่านระบบ e-Donation</span></label><div class="money"><input id="don2" inputmode="decimal" data-k="don2"></div></div>
+    <div class="q"><label for="don1">บริจาคทั่วไป (วัด มูลนิธิ)</label><div class="money"><input id="don1" inputmode="decimal" data-k="don1"></div></div>
+  </details>
+</section>
+
+<style>
+.res{background:var(--navy);color:#fff;border-radius:20px;padding:clamp(20px,4vw,32px);border:1px solid #1C3B6B}
+.res h2{font-size:16px;font-weight:500;color:var(--gold2);margin:0;font-family:"IBM Plex Sans Thai"}
+.tax{font-family:Prompt;font-size:clamp(42px,9vw,64px);font-weight:700;line-height:1.05;margin:4px 0;white-space:nowrap}
+.tax small{font-size:.4em;font-weight:500;color:#C9D3E3}
+.chip{display:inline-block;background:#0B2A55;border-radius:999px;padding:4px 14px;font-size:14px;margin:4px 6px 0 0;color:#E6EEF8}
+.chip b{color:var(--gold2)}
+.saveb{margin-top:18px;padding-top:16px;border-top:1px solid #1C3B6B;display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline}
+.saveb .num{font-size:clamp(30px,6vw,40px);color:var(--gold);font-weight:700;white-space:nowrap}
+.saveb span{color:#C9D3E3;font-size:15px}
+.planbox{margin-top:20px}
+.planbox h3{font-family:Prompt;font-size:22px;margin:0 0 2px;font-weight:600}
+.sl{padding:14px 0;border-top:1px solid var(--line)}
+.sl .hd{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.sl .hd b{font-weight:600}
+.sl .hd .v{font-family:Prompt;color:var(--royal);white-space:nowrap}
+.sl input[type=range]{width:100%;accent-color:#2863AA;height:32px}
+.sl .cap{font-size:13px;color:var(--mut);display:flex;justify-content:space-between;gap:8px}
+.sl .cap em{font-style:normal;color:var(--goldink);font-weight:600}
+.empty{color:var(--mut);font-size:15px}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.disc{font-size:13px;color:var(--mut);margin-top:16px;line-height:1.6}
+</style>
+<section data-step="3" hidden>
+  <div class="res" aria-live="polite">
+    <h2>ภาษีปี 2569 ที่คุณต้องจ่าย (ตามที่มีอยู่ตอนนี้)</h2>
+    <div class="tax" id="tax0">0 <small>บาท</small></div>
+    <div id="chips"></div>
+    <div class="saveb"><div><span>ถ้าทำตามแผนด้านล่าง ประหยัดได้</span><div class="num" id="save">0 บาท</div></div><span id="after"></span></div>
+  </div>
+  <div class="card planbox">
+    <h3>ลองวางแผนลดหย่อนเพิ่ม</h3>
+    <p class="lead">เลื่อนดูว่าถ้าซื้อเพิ่มก่อนสิ้นปี ภาษีจะลดลงเท่าไร แถบเลื่อนจำกัดไว้ไม่เกินสิทธิ์ที่เหลือของคุณ</p>
+    <div id="sliders"></div>
+    <div class="acts">
+      <button type="button" class="btn g" id="copy">คัดลอกผลไปส่งให้ที่ปรึกษา</button>
+      <a class="btn l" href="https://line.me/R/ti/p/@wealthstudio">ปรึกษาฟรีทาง LINE @wealthstudio</a>
+    </div>
+    <p class="disc">ผลลัพธ์นี้เป็นการประมาณการเพื่อการวางแผน อ้างอิงเงื่อนไขค่าลดหย่อนปีภาษี 2569 ณ ธันวาคม 2569 โปรดตรวจสอบกับกรมสรรพากรก่อนยื่นแบบ • ผู้ซื้อควรทำความเข้าใจรายละเอียดความคุ้มครองและเงื่อนไขก่อนตัดสินใจทำประกันภัยทุกครั้ง • การลงทุนมีความเสี่ยง ผู้ลงทุนควรศึกษาข้อมูลก่อนตัดสินใจลงทุน • ข้อมูลที่กรอกเก็บไว้ในเบราว์เซอร์ของคุณเท่านั้น</p>
+  </div>
+</section>
+
+<div class="nav"><button type="button" class="btn s" id="back">ย้อนกลับ</button><button type="button" class="btn p" id="next">ถัดไป</button></div>
+</form>
+</main>
+
+<style>
+.foot{background:var(--navy);color:#AEBBD0;font-size:13px;padding:20px 0 26px;border-top:3px solid var(--gold)}
+.foot b{color:var(--gold2)}.foot p{margin:3px 0}
+</style>
+<footer class="foot"><div class="wrap">
+  <p><b>จัดทำโดย ต้น ธชธร | WEALTH STUDIO</b> · LINE @wealthstudio</p>
+  <p>เราช่วยให้ เจ้าของธุรกิจ ฟรีแลนซ์ แพทย์ คนทำงาน วางแผนการเงินอย่างเป็นระบบ</p>
+</div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const fmt=n=>Math.round(n).toLocaleString('th-TH'),num=v=>{const x=parseFloat(String(v??'').replace(/[^\d.]/g,''));return isFinite(x)?x:0};
+const BR=[[150000,0],[300000,.05],[500000,.1],[750000,.15],[1000000,.2],[2000000,.25],[5000000,.3],[Infinity,.35]];
+const NAMES=['รายได้','ครอบครัว','ลดหย่อนที่มี','ผลลัพธ์และแผน'];
+let S={prof_r:'0.3',spouse:'0',sso:'1',kids:0,kids2:0,par:0},step=0,add={life:0,pension:0,rmf:0,esg:0};
+try{Object.assign(S,JSON.parse(localStorage.getItem('ws-client-tax-2569')||'{}'))}catch(e){}
+
+function tax(n){let t=0,lo=0;for(const[hi,r]of BR){if(n>lo)t+=(Math.min(n,hi)-lo)*r;lo=hi}return t}
+function calc(x){
+  const g=k=>num(x[k]);
+  const salY=g('sal')*12, i1=salY+g('bonus'), i2=g('free'), i6=g('prof'), i5=g('rent'), i8=g('biz');
+  const G=i1+i2+i5+i6+i8;
+  const exp=Math.min(100000,(i1+i2)*.5)+i5*.3+i6*num(x.prof_r)+i8*.6;
+  const net=Math.max(0,G-exp);
+  const sso=x.sso=='1'?Math.min(10500,Math.min(g('sal'),17500)*.05*12):0;
+  const kids=+x.kids||0,k2=Math.min(+x.kids2||0,kids);
+  let d=60000+(x.spouse=='1'?60000:0)+(kids-k2)*30000+k2*60000+Math.min(+x.par||0,4)*30000+Math.min(g('phealth'),15000)+sso;
+  const life=Math.min(g('life'),100000), health=Math.max(0,Math.min(g('health'),25000,100000-life));
+  const toLife=Math.max(0,Math.min(g('pension'),100000-life-health));
+  const pen=Math.max(0,Math.min(g('pension')-toLife,G*.15,200000));
+  const pvd=Math.max(0,Math.min(g('pvd'),salY*.15,500000-pen));
+  const rmf=Math.max(0,Math.min(g('rmf'),G*.3,500000-pen-pvd));
+  const esg=Math.min(g('esg'),G*.3,300000);
+  d+=life+health+toLife+pen+pvd+rmf+esg+Math.min(g('home'),100000)+Math.min(g('solar'),200000);
+  const a1=Math.max(0,net-d),d2=Math.min(2*g('don2'),a1*.1),a2=a1-d2,ni=Math.max(0,a2-Math.min(g('don1'),a2*.1));
+  const other=i2+i5+i6+i8,flat=other>=1000000&&other*.005>5000?other*.005:0;
+  const t=Math.max(tax(ni),flat),mr=BR.find(b=>ni<=b[0])[1];
+  const grp=500000-pen-pvd-rmf;
+  return{G,d,ni,t,mr,flat,room:{
+    life:Math.max(0,100000-life-health-toLife),
+    pension:Math.max(0,Math.min(Math.min(G*.15,200000)-pen,grp)),
+    rmf:Math.max(0,Math.min(Math.min(G*.3,500000)-rmf,grp)),
+    esg:Math.max(0,Math.min(G*.3,300000)-esg)}}
+}
+const SL=[['life','ประกันชีวิต / ประกันสุขภาพ','วงเงินรวม 100,000'],['pension','ประกันบำนาญ','เงินคืนเป็นรายได้หลังเกษียณ'],['rmf','กองทุน RMF','ถือถึงอายุ 55 และอย่างน้อย 5 ปี'],['esg','Thai ESG / ESGX','ถือ 5 ปี วงเงินแยกจากกลุ่มเกษียณ']];
+let base;
+function withAdd(){const x={...S};for(const k in add){x[k]=num(S[k])+add[k]}return x}
+function buildSliders(){
+  base=calc(S);
+  $('#sliders').innerHTML=base.G&&base.mr>0?SL.map(([k,t,h])=>{const m=Math.floor(base.room[k]/1000)*1000;add[k]=Math.min(add[k],m);
+    return m<=0?'':`<div class="sl"><div class="hd"><b>${t}</b><span class="v" id="v_${k}">+${fmt(add[k])} บาท</span></div><input type="range" min="0" max="${m}" step="1000" value="${add[k]}" data-a="${k}" aria-label="${t} ที่จะซื้อเพิ่ม"><div class="cap"><span>${h}</span><span>เหลือสิทธิ์ <em>${fmt(m)}</em></span></div></div>`}).join('')
+   :`<p class="empty">${base.G?'เงินได้สุทธิของคุณอยู่ในขั้นยกเว้นภาษีแล้ว ไม่จำเป็นต้องซื้อเพิ่มเพื่อลดหย่อน':'กลับไปกรอกรายได้ในขั้นที่ 1 ก่อนนะครับ'}</p>`;
+  showRes();
+}
+function showRes(){
+  const p=calc(withAdd()),sv=base.t-p.t,wht=num(S.wht),due=p.t-wht;
+  $('#tax0').innerHTML=`${fmt(base.t)} <small>บาท</small>`;
+  $('#chips').innerHTML=`<span class="chip">อัตราภาษีขั้นสูงสุด <b>${base.mr*100}%</b></span><span class="chip">ลดหย่อนเพิ่มทุก 10,000 บาท ประหยัด <b>${fmt(10000*base.mr)}</b> บาท</span>`;
+  $('#save').textContent=fmt(sv)+' บาท';
+  $('#after').textContent=`ภาษีหลังวางแผน ${fmt(p.t)} บาท`+(S.wht?` • ${due>=0?'ชำระเพิ่ม':'ได้คืน'} ${fmt(Math.abs(due))} บาท`:'');
+  const tot=Object.values(add).reduce((a,b)=>a+b,0);
+  window._sum=`ผลเช็กภาษีปี 2569 (Wealth Studio)\nรายได้ทั้งปี ${fmt(base.G)} บาท\nภาษีตอนนี้ ${fmt(base.t)} บาท (ขั้นสูงสุด ${base.mr*100}%)\nแผนที่ลอง: `+(tot?SL.filter(s=>add[s[0]]).map(s=>`${s[1]} +${fmt(add[s[0]])}`).join(', '):'ยังไม่ได้เลือก')+`\nภาษีหลังวางแผน ${fmt(p.t)} บาท ประหยัด ${fmt(sv)} บาท\nอยากให้ช่วยดูแผนครับ/ค่ะ`;
+}
+function show(n){
+  step=Math.max(0,Math.min(3,n));
+  $$('[data-step]').forEach(s=>s.hidden=+s.dataset.step!==step);
+  $('#steps').innerHTML=NAMES.map((t,i)=>`<button type="button" data-go="${i}" class="${i==step?'on':i<step?'done':''}"><i></i>${i+1}. ${t}</button>`).join('');
+  $('#back').style.visibility=step?'visible':'hidden';
+  $('#next').hidden=step==3;
+  $('#next').textContent=step==2?'ดูผลภาษีของฉัน':'ถัดไป';
+  if(step==3)buildSliders();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function save(){try{localStorage.setItem('ws-client-tax-2569',JSON.stringify(S))}catch(e){}}
+function load(){
+  $$('[data-k]').forEach(e=>e.value=S[e.dataset.k]?fmt(num(S[e.dataset.k])):'');
+  $$('.tog').forEach(t=>{const v=t.dataset.g=='prof'?S.prof_r:S[t.dataset.g];t.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==v))});
+  $$('.cnt').forEach(c=>c.querySelector('output').textContent=S[c.dataset.c]||0);
+}
+document.addEventListener('input',e=>{const t=e.target;
+  if(t.dataset.k){S[t.dataset.k]=t.value;save()}
+  if(t.dataset.a){add[t.dataset.a]=+t.value;$('#v_'+t.dataset.a).textContent='+'+fmt(+t.value)+' บาท';showRes()}});
+document.addEventListener('change',e=>{const t=e.target;if(t.dataset.k&&t.value)t.value=fmt(num(t.value))});
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.go){show(+b.dataset.go);return}
+  const tg=b.closest('.tog');if(tg){S[tg.dataset.g=='prof'?'prof_r':tg.dataset.g]=b.dataset.v;load();save();return}
+  const c=b.closest('.cnt');if(c){const k=c.dataset.c,max=k=='par'?4:10;S[k]=Math.max(0,Math.min(max,(+S[k]||0)+(+b.dataset.d)));load();save()}});
+$('#next').addEventListener('click',()=>show(step+1));
+$('#back').addEventListener('click',()=>show(step-1));
+$('#copy').addEventListener('click',async()=>{const b=$('#copy');try{await navigator.clipboard.writeText(window._sum);b.textContent='คัดลอกแล้ว ส่งใน LINE ได้เลย'}catch(e){b.textContent='คัดลอกไม่ได้ในหน้านี้'}setTimeout(()=>b.textContent='คัดลอกผลไปส่งให้ที่ปรึกษา',2200)});
+load();show(0);
+}
+</script>
+</body>
+</html>
