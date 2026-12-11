@@ -177,6 +177,7 @@ details.more summary{cursor:pointer;color:var(--royal);font-weight:600;min-heigh
       <button type="button" class="btn g" id="copy">คัดลอกผลไปส่งให้ที่ปรึกษา</button>
       <a class="btn l" href="https://line.me/R/ti/p/@wealthstudio">ปรึกษาฟรีทาง LINE @wealthstudio</a>
     </div>
+    <div id="copynote" class="copynote" role="status" hidden></div>
     <p class="disc">ผลลัพธ์นี้เป็นการประมาณการเพื่อการวางแผน อ้างอิงเงื่อนไขค่าลดหย่อนปีภาษี 2569 ณ ธันวาคม 2569 โปรดตรวจสอบกับกรมสรรพากรก่อนยื่นแบบ • ผู้ซื้อควรทำความเข้าใจรายละเอียดความคุ้มครองและเงื่อนไขก่อนตัดสินใจทำประกันภัยทุกครั้ง • การลงทุนมีความเสี่ยง ผู้ลงทุนควรศึกษาข้อมูลก่อนตัดสินใจลงทุน • ข้อมูลที่กรอกเก็บไว้ในเบราว์เซอร์ของคุณเท่านั้น</p>
   </div>
 </section>
@@ -201,6 +202,7 @@ details.more summary{cursor:pointer;color:var(--royal);font-weight:600;min-heigh
 
 <style>
 .leadbox{margin-top:22px}
+.copynote{margin-top:12px;background:var(--soft);border:1px solid var(--royal);border-radius:12px;padding:12px 14px;font-size:15px}
 .lf{display:grid;gap:14px}
 .lf label{display:block;font-weight:600;font-size:16px}
 .lf input:not([type=checkbox]),.lf select{display:block;width:100%;margin-top:6px;min-height:48px;border:1px solid var(--line);background:var(--inp);color:var(--ink);border-radius:10px;padding:8px 14px;font-size:17px}
@@ -299,7 +301,26 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
   const c=b.closest('.cnt');if(c){const k=c.dataset.c,max=k=='par'?4:10;S[k]=Math.max(0,Math.min(max,(+S[k]||0)+(+b.dataset.d)));load();save()}});
 $('#next').addEventListener('click',()=>show(step+1));
 $('#back').addEventListener('click',()=>show(step-1));
-$('#copy').addEventListener('click',async()=>{const b=$('#copy');try{await navigator.clipboard.writeText(window._sum);b.textContent='คัดลอกแล้ว ส่งใน LINE ได้เลย'}catch(e){b.textContent='คัดลอกไม่ได้ในหน้านี้'}setTimeout(()=>b.textContent='คัดลอกผลไปส่งให้ที่ปรึกษา',2200)});
+function fullText(){
+  const out=['ข้อมูลที่กรอก (เช็กภาษีปี 2569 · Wealth Studio)'];
+  $$('[data-step="0"] .q,[data-step="1"] .q,[data-step="2"] .q').forEach(q=>{
+    const l=q.querySelector('.lab,label');if(!l)return;
+    const c=l.cloneNode(true);c.querySelectorAll('.help').forEach(h=>{h.textContent=''});
+    const vals=[];
+    const hasIn=q.querySelector('input[data-k]'),filled=[...q.querySelectorAll('input[data-k]')].some(i=>i.value.trim());
+    if(!hasIn||filled)q.querySelectorAll('.tog [aria-pressed=true]').forEach(b=>vals.push(b.textContent.trim()));
+    q.querySelectorAll('.cnt output').forEach(o=>{if(+o.textContent)vals.push(o.textContent+' คน')});
+    q.querySelectorAll('input[data-k]').forEach(i=>{if(i.value.trim())vals.push(i.value.trim()+' บาท')});
+    if(vals.length)out.push('- '+c.textContent.trim()+': '+vals.join(' / '))
+  });
+  return out.join('\n')+'\n\n'+window._sum
+}
+$('#copy').addEventListener('click',async()=>{
+  const b=$('#copy'),n=$('#copynote'),t=fullText();let ok=true;
+  try{await navigator.clipboard.writeText(t)}catch(e){
+    try{const a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();ok=document.execCommand('copy');a.style.display='none'}catch(e2){ok=false}}
+  n.hidden=false;n.textContent=ok?'คัดลอกลงคลิปบอร์ดแล้ว วางใน Note หรือ Docs หรือส่งให้ที่ปรึกษาผ่าน LINE OA ได้เลย':'คัดลอกไม่ได้ในหน้านี้ กรุณาลองใหม่อีกครั้ง หรือถ่ายภาพหน้าจอส่งใน LINE @wealthstudio';
+  b.textContent=ok?'คัดลอกแล้ว':'คัดลอกไม่สำเร็จ';setTimeout(()=>{b.textContent='คัดลอกผลไปส่งให้ที่ปรึกษา'},2500);setTimeout(()=>{n.hidden=true},10000)});
 load();show(0);
 }
 </script>
